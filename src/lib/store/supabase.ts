@@ -55,7 +55,7 @@ export const supabaseStore: Store = {
       await sb().auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: typeof window !== "undefined" ? window.location.origin : undefined },
+        options: { emailRedirectTo: typeof window !== "undefined" ? window.location.origin + (process.env.NEXT_PUBLIC_BASE_PATH ?? "") + "/" : undefined },
       }),
     );
     return { needsEmailConfirmation: !data.session };

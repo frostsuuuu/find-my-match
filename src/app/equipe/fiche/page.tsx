@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { store } from "@/lib/store";
 import { useSession } from "@/lib/session";
 import { formatLabel, isRecent } from "@/lib/format";
@@ -11,16 +11,18 @@ import { Guard, LevelBar, Loading, Sim, Soon, TeamBadge, TopBar } from "@/compon
 
 export default function Page() {
   return (
-    <Guard>
-      <TeamPage />
-    </Guard>
+    <Suspense fallback={<Loading />}>
+      <Guard>
+        <TeamPage />
+      </Guard>
+    </Suspense>
   );
 }
 
 const ROLE: Record<TeamMember["role"], string> = { captain: "Capitaine", admin: "Admin", player: "Joueur" };
 
 function TeamPage() {
-  const { id } = useParams<{ id: string }>();
+  const id = useSearchParams().get("id") ?? "";
   const { user, teams, captainTeams } = useSession();
   const [team, setTeam] = useState<Team | null | undefined>(undefined);
   const [members, setMembers] = useState<TeamMember[]>([]);
@@ -130,7 +132,7 @@ function TeamPage() {
           </>
         )}
         {!isMine && captainTeams.length > 0 && (
-          <Link href={`/defi/equipe/${team.id}`} className="btn green">
+          <Link href={`/defi/equipe?id=${team.id}`} className="btn green">
             Défier {team.name}
           </Link>
         )}

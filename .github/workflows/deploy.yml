@@ -1,0 +1,48 @@
+# Met l'appli en ligne sur GitHub Pages à chaque modification de "main" :
+# https://frostsuuuu.github.io/find-my-match/
+name: Mise en ligne (GitHub Pages)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      NEXT_PUBLIC_BASE_PATH: /find-my-match
+      # Clés PUBLIQUES de Supabase (faites pour être visibles dans le navigateur ;
+      # la sécurité est assurée par les règles RLS). Jamais la clé secrète ici.
+      NEXT_PUBLIC_SUPABASE_URL: https://abltymfabfncmtcofncm.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: sb_publishable_7qWFQ6e6MdpVF2wjO5y72w_ZgwmHCFk
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

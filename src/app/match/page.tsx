@@ -223,7 +223,7 @@ function FindAMatch() {
           ) : (
             <div className="list">
               {filteredListings.map(({ l, s }) => (
-                <Link key={l.id} href={myIds.includes(l.team_id) ? `/equipe/${l.team_id}` : `/defi/annonce/${l.id}`} className="item" style={{ alignItems: "start" }}>
+                <Link key={l.id} href={myIds.includes(l.team_id) ? `/equipe/fiche?id=${l.team_id}` : `/defi/annonce?id=${l.id}`} className="item" style={{ alignItems: "start" }}>
                   <TeamBadge team={l.team} mine={myIds.includes(l.team_id)} />
                   <div>
                     <div className="name">{l.team?.name}</div>
@@ -253,7 +253,7 @@ function FindAMatch() {
       ) : (
         <div className="list">
           {filteredTeams.map(({ t, s }) => (
-            <Link key={t.id} href={`/equipe/${t.id}`} className="item" style={{ alignItems: "start" }}>
+            <Link key={t.id} href={`/equipe/fiche?id=${t.id}`} className="item" style={{ alignItems: "start" }}>
               <TeamBadge team={t} />
               <div>
                 <div className="name">{t.name}</div>

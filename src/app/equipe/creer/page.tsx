@@ -64,7 +64,7 @@ function TeamForm() {
         captain_id: user!.id,
       });
       await refresh();
-      router.push(`/equipe/${team.id}`);
+      router.push(`/equipe/fiche?id=${team.id}`);
     } catch (err) {
       setError((err as Error).message);
       setBusy(false);

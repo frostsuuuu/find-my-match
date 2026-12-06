@@ -53,7 +53,7 @@ export function ChallengeForm({ opponent, listing }: { opponent: Team; listing?:
         indoor,
         message: message.trim(),
       });
-      router.push(`/defis/${c.id}`);
+      router.push(`/defis/fiche?id=${c.id}`);
     } catch (err) {
       setError((err as Error).message);
       setBusy(false);

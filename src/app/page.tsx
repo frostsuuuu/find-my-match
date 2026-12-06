@@ -145,7 +145,7 @@ function Dashboard() {
       </div>
 
       {incoming.slice(0, 2).map((c) => (
-        <Link key={c.id} href={`/defis/${c.id}`} className="strip">
+        <Link key={c.id} href={`/defis/fiche?id=${c.id}`} className="strip">
           <span>
             <span className="pulse" />
             {c.from_team?.name} te défie
@@ -183,7 +183,7 @@ function Dashboard() {
               const mineHome = teamIds.includes(m.home_team_id);
               const opp = mineHome ? m.away_team : m.home_team;
               return (
-                <Link key={m.id} href={`/matchs/${m.id}`} className="item">
+                <Link key={m.id} href={`/matchs/fiche?id=${m.id}`} className="item">
                   <TeamBadge team={opp} />
                   <div>
                     <div className="name">contre {opp?.name}</div>
@@ -211,7 +211,7 @@ function Dashboard() {
           </div>
           <div className="list">
             {teams.map((t) => (
-              <Link key={t.id} href={`/equipe/${t.id}`} className="item">
+              <Link key={t.id} href={`/equipe/fiche?id=${t.id}`} className="item">
                 <TeamBadge team={t} mine />
                 <div>
                   <div className="name">{t.name}</div>

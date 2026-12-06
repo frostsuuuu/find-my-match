@@ -10,6 +10,11 @@ Ce dossier contient la première version fonctionnelle, avec un parcours complet
 
 Technologies : Next.js 16, React 19, TypeScript et Supabase (base de données + comptes).
 
+
+**Appli en ligne : https://frostsuuuu.github.io/find-my-match/**
+Elle se met à jour toute seule à chaque modification de la branche `main` (GitHub Actions → GitHub Pages).
+Les pages de détail utilisent un paramètre dans l'adresse, par exemple `/equipe/fiche?id=...`, `/defis/fiche?id=...` ou `/matchs/fiche?id=...`.
+
 ---
 
 ## 1. Lancer l'appli sur son ordinateur

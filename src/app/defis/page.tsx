@@ -59,7 +59,7 @@ function Inbox() {
             {matches.map((m) => {
               const opp = ids.includes(m.home_team_id) ? m.away_team : m.home_team;
               return (
-                <Link key={m.id} href={`/matchs/${m.id}`} className="item">
+                <Link key={m.id} href={`/matchs/fiche?id=${m.id}`} className="item">
                   <TeamBadge team={opp} />
                   <div>
                     <div className="name">contre {opp?.name}</div>
@@ -102,7 +102,7 @@ function Inbox() {
           {shown.map((c) => {
             const other = tab === "received" ? c.from_team : c.to_team;
             return (
-              <Link key={c.id} href={`/defis/${c.id}`} className="item">
+              <Link key={c.id} href={`/defis/fiche?id=${c.id}`} className="item">
                 <TeamBadge team={other} />
                 <div>
                   <div className="name">{tab === "received" ? `${other?.name} te défie` : `Défi à ${other?.name}`}</div>

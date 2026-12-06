@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { store } from "@/lib/store";
 import { useSession } from "@/lib/session";
 import { formatDate, formatLabel, mapsLink } from "@/lib/format";
@@ -11,15 +11,17 @@ import { Guard, Loading, Sim, Soon, TopBar } from "@/components/ui";
 
 export default function Page() {
   return (
-    <Guard>
-      <MatchPage />
-    </Guard>
+    <Suspense fallback={<Loading />}>
+      <Guard>
+        <MatchPage />
+      </Guard>
+    </Suspense>
   );
 }
 
 // La page commune aux deux équipes, créée quand un défi est accepté.
 function MatchPage() {
-  const { id } = useParams<{ id: string }>();
+  const id = useSearchParams().get("id") ?? "";
   const { user } = useSession();
   const [m, setM] = useState<Match | null | undefined>(undefined);
   const [home, setHome] = useState<TeamMember[]>([]);

@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useParams, useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useSearchParams, useRouter } from "next/navigation";
+import { Suspense, useCallback, useEffect, useState } from "react";
 import { store } from "@/lib/store";
 import { useSession } from "@/lib/session";
 import { formatDate, formatLabel, isRecent, mapsLink } from "@/lib/format";
@@ -11,14 +11,16 @@ import { Guard, Loading, Sim, TopBar } from "@/components/ui";
 
 export default function Page() {
   return (
-    <Guard>
-      <ChallengeDetail />
-    </Guard>
+    <Suspense fallback={<Loading />}>
+      <Guard>
+        <ChallengeDetail />
+      </Guard>
+    </Suspense>
   );
 }
 
 function ChallengeDetail() {
-  const { id } = useParams<{ id: string }>();
+  const id = useSearchParams().get("id") ?? "";
   const router = useRouter();
   const { user } = useSession();
   const [c, setC] = useState<Challenge | null | undefined>(undefined);
@@ -106,7 +108,7 @@ function ChallengeDetail() {
             onClick={() =>
               act(
                 () => store.respondChallenge(c.id, true),
-                (matchId) => router.push(`/matchs/${matchId as string}`),
+                (matchId) => router.push(`/matchs/fiche?id=${matchId as string}`),
               )
             }
           >
@@ -150,7 +152,7 @@ function ChallengeDetail() {
           <p className="notice" style={{ margin: 0 }}>
             <b>Défi accepté !</b> Le match est créé : il reste à le confirmer des deux côtés.
           </p>
-          <Link href={`/matchs/${c.match_id}`} className="btn green">
+          <Link href={`/matchs/fiche?id=${c.match_id}`} className="btn green">
             Voir la page du match
           </Link>
         </div>

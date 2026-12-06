@@ -84,7 +84,7 @@ function MyProfile() {
         ) : (
           <div className="list" style={{ marginTop: 12 }}>
             {teams.map((t) => (
-              <Link key={t.id} href={`/equipe/${t.id}`} className="item">
+              <Link key={t.id} href={`/equipe/fiche?id=${t.id}`} className="item">
                 <TeamBadge team={t} mine />
                 <div>
                   <div className="name">{t.name}</div>

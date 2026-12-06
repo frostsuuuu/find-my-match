@@ -1,7 +1,7 @@
 "use client";
 
-import { useParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { store } from "@/lib/store";
 import type { Team } from "@/lib/types";
 import { ChallengeForm } from "@/components/ChallengeForm";
@@ -9,14 +9,16 @@ import { Guard, Loading, TopBar } from "@/components/ui";
 
 export default function Page() {
   return (
-    <Guard need="team">
-      <ChallengeTeam />
-    </Guard>
+    <Suspense fallback={<Loading />}>
+      <Guard need="team">
+        <ChallengeTeam />
+      </Guard>
+    </Suspense>
   );
 }
 
 function ChallengeTeam() {
-  const { id } = useParams<{ id: string }>();
+  const id = useSearchParams().get("id") ?? "";
   const [team, setTeam] = useState<Team | null | undefined>(undefined);
   useEffect(() => {
     store.getTeam(id).then(setTeam);
